@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>和牛焼肉 忍鬨 堺筋本町店</title>
+<meta name="description" content="和牛焼肉 忍鬨 堺筋本町店。名物の厚切りネギ包みタンを、全席半個室で。堺筋本町駅から徒歩5分、最大30名の宴会にも。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Yuji+Syuku&family=Zen+Kaku+Gothic+New:wght@400;700&family=Noto+Serif+KR:wght@700&family=Noto+Sans+KR:wght@400;700&family=Noto+Serif+TC:wght@700&family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+SC:wght@700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 夜の焼肉店の看板。低く、艶があり、言葉は少なく。
+   IDEA: ネギタンのポスター＝深紅の布に金箔の板。ページ全体がその一枚。
+   PICTURE: 赤と金で撮られたネギタンの写真を、深紅の地に溶け込ませて大きく。
+   COLOUR/TYPE: 深紅 #6d0b14 が主、金 #d6b061 が補、白の極太明朝。見出しはしっぽり明朝B1、金の筆はYuji Syuku。
+   LAYOUT: 写真が主役の一画面目、事実3つの帯、名物→肉→宴会→口コミ→案内→アクセス。スマホは下に予約バー。 */
+:root{color-scheme:dark;--bg:#6d0b14;--deep:#45060c;--ink:#fff6ec;--soft:#f1d8c6;--gold:#d6b061;--gold2:#a8833a;--line:rgba(214,176,97,.35)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.mincho{font-family:"Shippori Mincho B1",serif;font-weight:800}
+.brush{font-family:"Yuji Syuku",serif;color:var(--gold)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+header{position:sticky;top:0;z-index:20;background:rgba(69,6,12,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;min-height:64px}
+.logo{display:flex;flex-direction:column;line-height:1.15;text-decoration:none;margin-right:auto}
+.logo b{font:400 24px "Yuji Syuku",serif;color:var(--gold)}
+.logo small{font-size:12px;color:var(--soft);letter-spacing:.04em}
+nav{display:flex;gap:18px;font-size:14px}
+nav a{text-decoration:none;color:var(--soft)}
+nav a:hover{color:var(--gold)}
+.lang{min-height:44px;padding:0 14px;border:1px solid var(--gold);background:var(--deep);color:var(--gold);font-weight:700;font-size:16px;font-family:inherit;border-radius:999px;cursor:pointer}
+.lang option{background:#45060c;color:#fff6ec}
+html:lang(ko) body{font-family:"Noto Sans KR",sans-serif}html:lang(ko) .mincho,html:lang(ko) .facts b,html:lang(ko) .rev figcaption{font-family:"Noto Serif KR",serif;font-weight:700}
+html:lang(zh-Hant) body{font-family:"Noto Sans TC",sans-serif}html:lang(zh-Hant) .mincho,html:lang(zh-Hant) .facts b{font-family:"Noto Serif TC",serif;font-weight:700}
+html:lang(zh-Hans) body{font-family:"Noto Sans SC",sans-serif}html:lang(zh-Hans) .mincho,html:lang(zh-Hans) .facts b{font-family:"Noto Serif SC",serif;font-weight:700}
+.addr-ja{display:block;font-size:14px;color:var(--soft);margin-top:4px}
+.lang:focus-visible,.btn:focus-visible,nav a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:stretch;min-height:min(86vh,820px)}
+.hero-text{display:flex;flex-direction:column;justify-content:center;gap:22px;padding:clamp(32px,5vw,72px) max(5vw,16px);padding-inline-start:calc(max(5vw,16px) + max(0px,(100vw - 1240px)/2))}
+.kicker{font-size:15px;color:var(--gold);font-weight:700}
+h1{margin:0;font-size:clamp(36px,5vw,54px);line-height:1.2;text-wrap:balance}
+h2{margin:0 0 18px;font-size:clamp(28px,3.4vw,42px);line-height:1.3;text-wrap:balance}
+.lead{max-width:34em;margin:0;color:var(--soft);font-size:17px}
+.price-tag{margin:0;font:800 20px/1.4 "Shippori Mincho B1",serif;color:var(--gold)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:4px;text-decoration:none;font-weight:700;font-size:15px;border:1px solid var(--gold)}
+.btn.main{background:linear-gradient(180deg,#e2c274,var(--gold2));color:#3a0509;border-color:transparent}
+.btn.sub{color:var(--gold)}
+.tel-note{font-size:14px;color:var(--soft)}
+.hero-photo{position:relative;overflow:hidden;background:#b0001c}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero-photo::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0,rgba(109,11,20,0) 22%);z-index:1}
+.dish{position:absolute;right:20px;top:24px;z-index:2;writing-mode:vertical-rl;font-size:clamp(24px,2.6vw,34px);line-height:1.2;text-shadow:0 2px 12px rgba(0,0,0,.55)}
+.dish small{font-size:.6em;color:var(--ink)}
+.facts{background:var(--deep);border-block:1px solid var(--line)}
+.facts ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.facts li{padding:26px 12px;text-align:center;border-left:1px solid var(--line)}
+.facts li:first-child{border-left:0}
+.facts b{display:block;font:800 clamp(24px,3vw,34px)/1.2 "Shippori Mincho B1",serif;color:var(--ink)}
+.facts span{font-size:14px;color:var(--soft)}
+.band{padding:clamp(48px,7vw,104px) 0}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.split p{color:var(--soft);margin:0 0 14px;max-width:32em}
+.photo-frame{position:relative;border:1px solid var(--line);padding:10px;background:var(--deep)}
+.photo-frame img{aspect-ratio:3/2;object-fit:cover;width:100%}
+.photo-frame figcaption{font-size:13px;color:var(--soft);padding-top:8px}
+.note{font-size:14px;color:var(--soft)}
+.note a{color:var(--gold)}
+.dark{background:var(--deep)}
+.groups{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+.seat{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:12px}
+.seat li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:16px 18px;border:1px solid var(--line);background:rgba(109,11,20,.55)}
+.seat b{color:var(--gold);font-weight:700}
+.pair{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px;align-items:start}
+.pair .wide img{aspect-ratio:6/5}.pair .tall img{aspect-ratio:3/4}
+@media(max-width:600px){.pair{grid-template-columns:minmax(0,1fr)}.pair .wide img{aspect-ratio:16/9}.pair .tall img{aspect-ratio:4/5}}
+.rev-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:22px}.rev-head h2{margin:0}
+.score{margin:0;color:var(--soft)}.score b{font:800 30px "Shippori Mincho B1",serif;color:var(--ink)}
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:18px}
+.rev{margin:0;padding:22px;border:1px solid var(--line);background:var(--deep);display:flex;flex-direction:column;gap:12px}
+.rev q{font:600 18px/1.7 "Shippori Mincho B1",serif;quotes:"“" "”"}
+.rev .tr{color:var(--soft);font-size:14px;margin:0}
+.rev figcaption{margin-top:auto;font-size:13px;color:var(--gold)}
+.stars{color:var(--gold);letter-spacing:.15em}
+dl.info{display:grid;grid-template-columns:9em minmax(0,1fr);margin:0;border-top:1px solid var(--line)}
+dl.info dt,dl.info dd{margin:0;padding:16px 0;border-bottom:1px solid var(--line)}
+dl.info dt{color:var(--gold);font-weight:700;padding-right:12px}
+dl.info dd{color:var(--ink)}
+.access{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+footer{padding:36px 0 120px;font-size:13px;color:var(--soft);border-top:1px solid var(--line);background:var(--deep)}
+.dock{display:none}
+@media(max-width:900px){nav{display:none}.hero{grid-template-columns:minmax(0,1fr);min-height:0}.hero-photo{order:-1;aspect-ratio:4/5;max-height:72vh}.hero-photo::before{background:linear-gradient(0deg,var(--bg) 0,rgba(109,11,20,0) 26%)}.split,.groups,.access{grid-template-columns:minmax(0,1fr)}.split .photo-frame{order:-1}}
+@media(max-width:600px){.facts ul{grid-template-columns:minmax(0,1fr)}.facts li{border-left:0;border-top:1px solid var(--line);padding:16px}.facts li:first-child{border-top:0}.seat li,dl.info{grid-template-columns:minmax(0,1fr)}.seat li{gap:2px}dl.info dt{padding-bottom:0;border-bottom:0}dl.info dd{padding-top:4px}
+.dock{display:grid;grid-template-columns:1fr 1fr 1.4fr;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--deep);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.dock a{display:flex;align-items:center;justify-content:center;min-height:56px;text-decoration:none;font-weight:700;font-size:15px;color:var(--gold);border-left:1px solid var(--line)}.dock a:first-child{border-left:0}.dock a.go{background:linear-gradient(180deg,#e2c274,var(--gold2));color:#3a0509}}
+@media(prefers-reduced-motion:no-preference){.hero-photo img{animation:settle 1.6s ease-out both}@keyframes settle{from{transform:scale(1.06)}to{transform:none}}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top"><b>和牛焼肉 忍鬨</b><small data-t="sub">WAGYU YAKINIKU NING 堺筋本町店</small></a>
+    <nav aria-label="ページ内">
+      <a href="#signature" data-t="n1">名物</a><a href="#groups" data-t="n2">宴会</a><a href="#review" data-t="n3">口コミ</a><a href="#access" data-t="n4">アクセス</a>
+    </nav>
+    <select class="lang" id="lang" aria-label="Language / 言語"><option value="ja">日本語</option><option value="en">English</option><option value="ko">한국어</option><option value="zh-Hant">繁體中文</option><option value="zh-Hans">简体中文</option></select>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-text">
+      <div class="kicker" data-t="kick">堺筋本町駅 徒歩5分・地下1階</div>
+      <h1 class="mincho" data-t="h1">全席半個室で、<br>名物を頬張る。</h1>
+      <p class="price-tag" data-t="hprice">厚切りネギ包みタン 1,980円（税込）</p>
+      <p class="lead" data-t="lead">肉厚のタンに、刻みネギをぎゅっと。噛むほど広がる肉汁とネギの香りを、まわりを気にせず味わえる半個室で。</p>
+      <div class="ctas">
+        <a class="btn main js-book" href="https://www.hotpepper.jp/strJ001263613/yoyaku/hpds/?ROUTE_KBN=20" data-t="book">ネット予約</a>
+        <a class="btn sub js-map" href="#" data-t="map">Googleマップ</a>
+      </div>
+      <div class="tel-note"><span data-t="tel">電話予約</span> <a href="tel:0647084880">06-4708-4880</a>（17:00–24:00）</div>
+    </div>
+    <figure class="hero-photo" style="margin:0">
+      <img src="negitan.jpg" width="960" height="1440" alt="金の板にのった厚切りネギ包みタン" data-alt="hero">
+      <figcaption class="dish brush"><span data-t="dish">元祖 厚切りネギ包みタン</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="facts" aria-label="お店の特徴">
+    <ul class="wrap">
+      <li><b data-t="f1">全席 半個室</b><span data-t="f1s">2名からのテーブルも、すべて仕切りつき</span></li>
+      <li><b data-t="f2">最大30名</b><span data-t="f2s">仕切りを調整して宴会に</span></li>
+      <li><b data-t="f3">24時まで</b><span data-t="f3s">料理L.O. 23:00・仕事帰りにも</span></li>
+    </ul>
+  </section>
+
+  <section class="band" id="signature">
+    <div class="wrap">
+      <h2 class="mincho" data-t="s1h">名物は、<br>厚切りネギ包みタン。</h2>
+      <p class="lead" data-t="s1p">刻みネギをたっぷり包んだ、厚切りのタン。両面をこんがり焼いたら、ひと口大に。噛むたびに、肉汁とネギの香りが重なります。</p>
+      <p class="lead" style="margin-top:12px" data-t="s1p2">まずはこの一皿から。写真に撮りたくなる断面も、名物のうちです。</p>
+      <p class="note" data-t="price">厚切りネギ包みタンは1,980円（税込）。ほかの料理の価格は<a href="https://ning-sakaisuzihonmachi.owst.jp/foods">店舗の公式メニュー</a>でご確認ください。</p>
+    </div>
+    <div class="wrap split" style="margin-top:clamp(36px,5vw,64px)">
+      <figure class="photo-frame" style="margin:0">
+        <img src="wagyu.jpg" width="1400" height="934" alt="サシの入った和牛の切り身" loading="lazy" data-alt="wagyu">
+        <figcaption data-t="cap">きめ細かなサシ。焼く前から、惹かれる。</figcaption>
+      </figure>
+      <div>
+        <h2 class="mincho" style="font-size:clamp(24px,2.8vw,34px)" data-t="s2h">タンの次は、和牛を。</h2>
+        <p data-t="s2p">きめ細かなサシの和牛に、種類豊富なホルモン。あれこれ焼いて、分け合って。気取らずに楽しむ、和牛焼肉の夜をどうぞ。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band dark" id="groups">
+    <div class="wrap groups">
+      <div>
+        <div class="kicker" data-t="gk">忘年会・新年会のご予約受付中</div>
+        <h2 class="mincho" data-t="gh">2名から30名まで、<br>半個室で宴会を。</h2>
+        <ul class="seat">
+          <li><b data-t="g1">少人数の飲み会</b><span data-t="g1s">仕切りのあるテーブルで、気兼ねなく。</span></li>
+          <li><b data-t="g2">部署の宴会</b><span data-t="g2s">仕切りを調整して、最大30名まで。</span></li>
+          <li><b data-t="g3">接待・顔合わせ</b><span data-t="g3s">まわりの目を気にせず、落ち着いて話せる席。</span></li>
+        </ul>
+        <div class="ctas">
+          <a class="btn main js-book" href="https://www.hotpepper.jp/strJ001263613/yoyaku/hpds/?ROUTE_KBN=20" data-t="gbook">宴会の予約をする</a>
+          <a class="btn sub" href="tel:0647084880" data-t="gtel">電話で相談 06-4708-4880</a>
+        </div>
+        <p class="note" style="margin-top:14px" data-t="gnote">貸切はお受けしていません。コースの内容と価格は予約ページでご確認ください。</p>
+      </div>
+      <div class="pair">
+        <figure class="photo-frame wide" style="margin:0">
+          <img src="interior.jpg" width="700" height="392" alt="テーブル席が並ぶ店内" loading="lazy" data-alt="interior">
+          <figcaption data-t="c1">テーブル席が並ぶ店内。人数に合わせて席をつなげます。</figcaption>
+        </figure>
+        <figure class="photo-frame tall" style="margin:0">
+          <img src="booth.jpg" width="525" height="700" alt="仕切りに囲まれた半個室のテーブル" loading="lazy" data-alt="booth">
+          <figcaption data-t="c2">仕切りに囲まれた半個室。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="review">
+    <div class="wrap">
+      <div class="rev-head">
+        <h2 class="mincho" data-t="rh">訪れた人の声</h2>
+        <p class="score"><span data-t="rscore">Googleマップの評価</span> <b>4.6</b> <span class="stars" aria-hidden="true">★</span> <span data-t="rcount">（クチコミ442件）</span></p>
+      </div>
+      <div class="revs" id="revs"></div>
+      <p class="note" data-t="rsrc">堺筋本町店へのGoogleマップのクチコミから一部を抜粋しています（2026年11月29日確認。投稿時期は確認時点の表示）。すべてのクチコミは<a class="js-map" href="#">Googleマップ</a>でご覧ください。</p>
+    </div>
+  </section>
+
+  <section class="band dark" id="info">
+    <div class="wrap">
+      <h2 class="mincho" data-t="ih">ご来店の前に</h2>
+      <dl class="info">
+        <dt data-t="i1">お通し</dt><dd data-t="i1d">330円（税込）</dd>
+        <dt data-t="i2">お支払い</dt><dd data-t="i2d">クレジットカード・PayPay</dd>
+        <dt data-t="i3">お席</dt><dd data-t="i3d">35席・全席半個室（最大30名まで宴会対応、貸切不可）</dd>
+        <dt data-t="i4">店内</dt><dd data-t="i4d">地下1階です。喫煙・バリアフリー・お子さま連れの条件は、店舗へお問い合わせください。</dd>
+        <dt data-t="i5">予約・キャンセル</dt><dd data-t="i5d">予約ページに記載の規定をご確認ください。遅れる場合はお電話をお願いします。</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band" id="access">
+    <div class="wrap access">
+      <div>
+        <h2 class="mincho" data-t="ah">堺筋本町駅から、<br>徒歩5分。</h2>
+        <dl class="info">
+          <dt data-t="a1">住所</dt><dd data-t="a1d">大阪府大阪市中央区備後町2-4-14 ピカソビル備後町 地下1階</dd>
+          <dt data-t="a2">アクセス</dt><dd data-t="a2d">堺筋本町駅 17番・12番出口から徒歩約5分</dd>
+          <dt data-t="a3">営業時間</dt><dd data-t="a3d">17:00–24:00（料理L.O. 23:00）</dd>
+          <dt data-t="a4">電話</dt><dd><a href="tel:0647084880">06-4708-4880</a></dd>
+        </dl>
+      </div>
+      <div>
+        <figure class="photo-frame" style="margin:0 0 18px">
+          <img src="entrance.jpg" width="700" height="525" alt="ホルモン焼肉 忍鬨 堺筋本町店の電飾看板と入口" loading="lazy" data-alt="entrance" style="aspect-ratio:4/3">
+          <figcaption data-t="c3">この電飾看板が入口の目印です。</figcaption>
+        </figure>
+        <p class="lead" data-t="al">ピカソビル備後町の地下1階です。「ホルモン焼肉 忍鬨」の電飾看板を目印にお越しください。</p>
+        <div class="links">
+          <a class="btn main js-map" href="#" data-t="amap">Googleマップで行き方を見る</a>
+          <a class="btn sub js-book" href="https://www.hotpepper.jp/strJ001263613/yoyaku/hpds/?ROUTE_KBN=20" data-t="abook">ネット予約</a>
+          <a class="btn sub" href="https://ning-sakaisuzihonmachi.owst.jp/" data-t="aoff">店舗公式サイト</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" data-t="foot">和牛焼肉 忍鬨 堺筋本町店。掲載内容は2026年11月時点の店舗公式掲載をもとにしています。営業時間・価格・提供内容は変わることがあります。</div>
+</footer>
+
+<div class="dock" aria-label="予約と行き方">
+  <a href="tel:0647084880" data-t="d1">電話</a>
+  <a class="js-map" href="#" data-t="d2">地図</a>
+  <a class="go js-book" href="https://www.hotpepper.jp/strJ001263613/yoyaku/hpds/?ROUTE_KBN=20" data-t="d3">ネット予約</a>
+</div>
+
+<script>
+{
+  const MAP = "https://www.google.com/maps/search/?api=1&query=%E5%BF%8D%E9%AC%A8%20%E5%A0%BA%E7%AD%8B%E6%9C%AC%E7%94%BA%E5%BA%97&query_place_id=ChIJ83Ns9_LnAGARv3zzW3tV1Os";
+  const MENU = "https://ning-sakaisuzihonmachi.owst.jp/foods";
+  const JA_ADDR = '<span class="addr-ja" lang="ja">大阪府大阪市中央区備後町2-4-14 ピカソビル備後町 地下1階</span>';
+  const BOOK = {
+    ja: "https://www.hotpepper.jp/strJ001263613/yoyaku/hpds/?ROUTE_KBN=20",
+    en: "https://gurunavi.com/en/ke8w001/rst/",
+    ko: "https://gurunavi.com/ko/ke8w001/rst/",
+    "zh-Hant": "https://gurunavi.com/zh-hant/ke8w001/rst/",
+    "zh-Hans": "https://gurunavi.com/zh-hans/ke8w001/rst/"
+  };
+  const TITLE = {ja: "和牛焼肉 忍鬨 堺筋本町店", en: "WAGYU YAKINIKU NING Sakaisuji-Hommachi", ko: "WAGYU YAKINIKU NING 사카이스지혼마치점", "zh-Hant": "WAGYU YAKINIKU NING 堺筋本町店", "zh-Hans": "WAGYU YAKINIKU NING 堺筋本町店"};
+  const HASH = {ja: "ja", en: "en", ko: "ko", "zh-Hant": "zh-tw", "zh-Hans": "zh-cn"};
+  const D = {
+    en: {
+      sub: "WAGYU YAKINIKU NING · Sakaisuji-Hommachi", n1: "Signature", n2: "Groups", n3: "Reviews", n4: "Access",
+      kick: "5 min from Sakaisuji-Hommachi Sta. · B1F", h1: "Our famous tongue,<br>in your own booth.",
+      lead: "Thick-cut beef tongue packed with chopped green onion. Enjoy every juicy bite in a semi-private booth, away from the crowd.",
+      book: "Book online", map: "Google Maps", tel: "Call to book", dish: "Original Thick-Cut Negi Tongue",
+      f1: "All booths", f1s: "Every table is semi-private, even for two", f2: "Up to 30", f2s: "Partitions open up for group dinners", f3: "Until midnight", f3s: "Last food order 23:00",
+      s1h: "Start with the<br>Negi Tongue.", s1p: "Thick slices of tongue wrapped around plenty of chopped green onion. Grill both sides, cut into bites, and taste the juices and the green onion together.",
+      s1p2: "The cross-section is made for photos, too.", price: 'Thick-Cut Negi Tongue is ¥1,980, tax included. See the <a href="' + MENU + '">official store menu</a> for other prices.', hprice: "Thick-Cut Negi Tongue ¥1,980 (tax incl.)",
+      cap: "Fine marbling that catches the eye before it hits the grill.",
+      s2h: "Then, the wagyu.", s2p: "Finely marbled wagyu and a wide range of offal. Grill a little of everything and share — an easygoing wagyu yakiniku night.",
+      gk: "Year-end and New Year parties", gh: "From 2 to 30 guests,<br>in semi-private booths.",
+      g1: "Small groups", g1s: "Partitioned tables for a relaxed dinner.", g2: "Office parties", g2s: "Partitions adjust for up to 30 guests.", g3: "Business dinners", g3s: "A quieter table where you can talk.",
+      gbook: "Book for your group", gtel: "Call 06-4708-4880", gnote: "Private hire of the whole restaurant is not available. See the booking page for course details and prices.",
+      c1: "Our tables can be joined to fit your group.", c2: "A semi-private booth surrounded by partitions.", c3: "Look for this lit sign at the entrance.",
+      rh: "What guests say", rscore: "Google Maps rating", rcount: "(442 reviews)",
+      rsrc: 'Excerpts from Google Maps reviews of this restaurant, translated from Japanese (checked November 29, 2026; review ages as shown then). Read all reviews on <a class="js-map" href="#">Google Maps</a>.',
+      ih: "Before you visit", i1: "Table charge", i1d: "Otoshi appetizer ¥330 per person, tax included", i2: "Payment", i2d: "Credit cards and PayPay",
+      i3: "Seating", i3d: "35 seats, all semi-private (groups up to 30; no full private hire)", i4: "Inside", i4d: "Basement level (B1F). Please ask the restaurant about smoking, accessibility and children.",
+      i5: "Booking", i5d: "See the policy on the booking page. Please call if you will be late.",
+      ah: "5 minutes from<br>Sakaisuji-Hommachi Sta.", a1: "Address", a1d: "B1F Picasso Bldg. Bingomachi, 2-4-14 Bingomachi, Chuo-ku, Osaka" + JA_ADDR,
+      a2: "Access", a2d: "About 5 min on foot from Sakaisuji-Hommachi Station, Exit 17 or 12", a3: "Hours", a3d: "17:00–24:00 (last food order 23:00)", a4: "Phone",
+      al: "We are on B1F of the Picasso Bldg. Bingomachi. Look for the lit sign that reads 「ホルモン焼肉 忍鬨」.",
+      amap: "Directions on Google Maps", abook: "Book online", aoff: "Official store site",
+      foot: "WAGYU YAKINIKU NING Sakaisuji-Hommachi. Information is based on the restaurant's official listings as of November 2026. Hours, prices and menu may change.",
+      d1: "Call", d2: "Map", d3: "Book online"
+    },
+    ko: {
+      sub: "WAGYU YAKINIKU NING · 사카이스지혼마치점", n1: "명물", n2: "단체석", n3: "리뷰", n4: "오시는 길",
+      kick: "사카이스지혼마치역 도보 5분 · 지하 1층", h1: "전석 반개인실에서,<br>명물을 한입 가득.",
+      lead: "두툼한 우설에 다진 파를 듬뿍. 씹을수록 퍼지는 육즙과 파 향을, 주변을 신경 쓰지 않는 반개인실에서 즐겨 보세요.",
+      book: "온라인 예약", map: "Google 지도", tel: "전화 예약", dish: "원조 두툼한 파 우설",
+      f1: "전석 반개인실", f1s: "2인 테이블도 모두 칸막이 완비", f2: "최대 30명", f2s: "칸막이를 조정해 단체석으로", f3: "자정까지", f3s: "요리 라스트 오더 23:00",
+      s1h: "명물은<br>두툼한 파 우설.", s1p: "다진 파를 듬뿍 감싼 두툼한 우설. 양면을 노릇하게 구운 뒤 한입 크기로 잘라 드세요. 씹을 때마다 육즙과 파 향이 어우러집니다.",
+      s1p2: "먼저 이 한 접시부터. 사진을 찍고 싶어지는 단면도 명물의 일부입니다.", price: '두툼한 파 우설은 1,980엔(세금 포함)입니다. 다른 메뉴 가격은 <a href="' + MENU + '">매장 공식 메뉴</a>에서 확인해 주세요.', hprice: "두툼한 파 우설 1,980엔(세금 포함)",
+      cap: "섬세한 마블링. 굽기 전부터 눈길이 갑니다.",
+      s2h: "우설 다음은 와규로.", s2p: "섬세한 마블링의 와규와 다양한 호르몬(내장). 이것저것 구워 함께 나눠 드세요. 편하게 즐기는 와규 야키니쿠의 밤입니다.",
+      gk: "송년회·신년회 예약 접수 중", gh: "2명부터 30명까지,<br>반개인실에서 단체 모임을.",
+      g1: "소규모 모임", g1s: "칸막이가 있는 테이블에서 편안하게.", g2: "회사 회식", g2s: "칸막이를 조정해 최대 30명까지.", g3: "접대·상견례", g3s: "주변을 신경 쓰지 않고 차분히 대화할 수 있는 자리.",
+      gbook: "단체 예약하기", gtel: "전화 문의 06-4708-4880", gnote: "가게 전체 대관은 불가합니다. 코스 내용과 가격은 예약 페이지에서 확인해 주세요.",
+      c1: "테이블석이 늘어선 매장. 인원에 맞춰 자리를 이어 드립니다.", c2: "칸막이로 둘러싸인 반개인실.", c3: "이 조명 간판이 입구 표시입니다.",
+      rh: "방문객 리뷰", rscore: "Google 지도 평점", rcount: "(리뷰 442건)",
+      rsrc: '이 매장의 Google 지도 리뷰 일부를 일본어에서 번역해 발췌했습니다(2026년 11월 29일 확인, 게시 시기는 확인 시점 기준). 전체 리뷰는 <a class="js-map" href="#">Google 지도</a>에서 보실 수 있습니다.',
+      ih: "방문 전 안내", i1: "오토시(기본 안주)", i1d: "1인 330엔(세금 포함)", i2: "결제", i2d: "신용카드·PayPay",
+      i3: "좌석", i3d: "35석·전석 반개인실(최대 30명 단체 가능, 대관 불가)", i4: "매장", i4d: "지하 1층입니다. 흡연·배리어프리·어린이 동반 조건은 매장에 문의해 주세요.",
+      i5: "예약·취소", i5d: "예약 페이지의 규정을 확인해 주세요. 늦을 경우 전화 부탁드립니다.",
+      ah: "사카이스지혼마치역에서<br>도보 5분.", a1: "주소", a1d: "오사카부 오사카시 주오구 빈고마치 2-4-14 피카소빌딩 빈고마치 지하 1층" + JA_ADDR,
+      a2: "교통", a2d: "사카이스지혼마치역 17번·12번 출구에서 도보 약 5분", a3: "영업시간", a3d: "17:00–24:00(요리 라스트 오더 23:00)", a4: "전화",
+      al: "피카소빌딩 빈고마치 지하 1층입니다. 「ホルモン焼肉 忍鬨」라고 적힌 조명 간판을 찾아 주세요.",
+      amap: "Google 지도로 길 찾기", abook: "온라인 예약", aoff: "매장 공식 사이트",
+      foot: "WAGYU YAKINIKU NING 사카이스지혼마치점. 2026년 11월 기준 매장 공식 정보를 바탕으로 작성했습니다. 영업시간·가격·메뉴는 변경될 수 있습니다.",
+      d1: "전화", d2: "지도", d3: "온라인 예약"
+    },
+    "zh-Hant": {
+      sub: "WAGYU YAKINIKU NING · 堺筋本町店", n1: "招牌", n2: "聚餐", n3: "評價", n4: "交通",
+      kick: "堺筋本町站步行5分鐘・地下1樓", h1: "全席半包廂，<br>大口品嚐招牌。",
+      lead: "厚切牛舌包滿青蔥。越嚼越香的肉汁與蔥香，在不必在意周圍的半包廂裡盡情享受。",
+      book: "線上訂位", map: "Google 地圖", tel: "電話訂位", dish: "元祖 厚切蔥包牛舌",
+      f1: "全席半包廂", f1s: "連2人座也都有隔間", f2: "最多30人", f2s: "調整隔板即可變成聚餐座位", f3: "營業至午夜", f3s: "餐點最後點餐 23:00",
+      s1h: "招牌是<br>厚切蔥包牛舌。", s1p: "厚切牛舌裡包滿青蔥。兩面烤到金黃後剪成一口大小，每一口都能同時嚐到肉汁與蔥香。",
+      s1p2: "先從這一盤開始。讓人忍不住拍照的切面，也是招牌的一部分。", price: '厚切蔥包牛舌 1,980日圓（含稅）。其他餐點價格請參考<a href="' + MENU + '">店家官方菜單</a>。', hprice: "厚切蔥包牛舌 1,980日圓（含稅）",
+      cap: "細緻的油花，還沒烤就讓人心動。",
+      s2h: "牛舌之後，來份和牛。", s2p: "油花細緻的和牛，加上種類豐富的內臟燒肉。各種部位都烤一點，大家一起分享，輕鬆享受和牛燒肉之夜。",
+      gk: "尾牙・新年聚餐 接受預約中", gh: "2人到30人，<br>在半包廂裡聚餐。",
+      g1: "小型聚會", g1s: "在有隔間的桌位輕鬆用餐。", g2: "公司聚餐", g2s: "調整隔板，最多可容納30人。", g3: "商務宴請・見面", g3s: "不必在意周圍，可以安心交談的座位。",
+      gbook: "預約聚餐", gtel: "電話洽詢 06-4708-4880", gnote: "不提供包場。套餐內容與價格請參考訂位頁面。",
+      c1: "店內並排的桌位，可依人數併桌。", c2: "隔板圍起的半包廂。", c3: "這個燈箱招牌就是入口標誌。",
+      rh: "顧客評價", rscore: "Google 地圖評分", rcount: "（442則評論）",
+      rsrc: '節錄自本店的 Google 地圖評論，由日文翻譯（2026年11月29日確認，發文時間為確認時的顯示）。所有評論請至<a class="js-map" href="#">Google 地圖</a>查看。',
+      ih: "來店前須知", i1: "小菜費（お通し）", i1d: "每人330日圓（含稅）", i2: "付款方式", i2d: "信用卡・PayPay",
+      i3: "座位", i3d: "35席・全席半包廂（最多30人聚餐，不提供包場）", i4: "店內", i4d: "位於地下1樓。吸菸、無障礙設施及攜帶兒童等條件，請洽詢店家。",
+      i5: "訂位・取消", i5d: "請確認訂位頁面的規定。如會遲到，請來電告知。",
+      ah: "從堺筋本町站<br>步行5分鐘。", a1: "地址", a1d: "大阪府大阪市中央區備後町2-4-14 Picasso大樓備後町 地下1樓" + JA_ADDR,
+      a2: "交通", a2d: "堺筋本町站17號或12號出口步行約5分鐘", a3: "營業時間", a3d: "17:00–24:00（餐點最後點餐 23:00）", a4: "電話",
+      al: "位於 Picasso 大樓備後町的地下1樓。請找寫著「ホルモン焼肉 忍鬨」的燈箱招牌。",
+      amap: "用 Google 地圖查看路線", abook: "線上訂位", aoff: "店家官方網站",
+      foot: "WAGYU YAKINIKU NING 堺筋本町店。內容依據2026年11月店家官方資訊。營業時間、價格與菜單可能變動。",
+      d1: "電話", d2: "地圖", d3: "線上訂位"
+    },
+    "zh-Hans": {
+      sub: "WAGYU YAKINIKU NING · 堺筋本町店", n1: "招牌", n2: "聚餐", n3: "评价", n4: "交通",
+      kick: "堺筋本町站步行5分钟・地下1层", h1: "全席半包间，<br>大口品尝招牌。",
+      lead: "厚切牛舌裹满葱花。越嚼越香的肉汁与葱香，在不必在意周围的半包间里尽情享受。",
+      book: "在线预约", map: "Google 地图", tel: "电话预约", dish: "元祖 厚切葱包牛舌",
+      f1: "全席半包间", f1s: "2人桌也都有隔断", f2: "最多30人", f2s: "调整隔板即可变成聚餐座位", f3: "营业至午夜", f3s: "餐点最后点单 23:00",
+      s1h: "招牌是<br>厚切葱包牛舌。", s1p: "厚切牛舌里裹满葱花。两面烤至金黄后剪成一口大小，每一口都能同时尝到肉汁与葱香。",
+      s1p2: "先从这一盘开始。让人忍不住拍照的切面，也是招牌的一部分。", price: '厚切葱包牛舌 1,980日元（含税）。其他菜品价格请参考<a href="' + MENU + '">店铺官方菜单</a>。', hprice: "厚切葱包牛舌 1,980日元（含税）",
+      cap: "细腻的雪花纹，还没烤就让人心动。",
+      s2h: "牛舌之后，来份和牛。", s2p: "雪花细腻的和牛，加上种类丰富的内脏烤肉。各个部位都烤一点，大家一起分享，轻松享受和牛烧肉之夜。",
+      gk: "年会・新年聚餐 接受预约中", gh: "2人到30人，<br>在半包间里聚餐。",
+      g1: "小型聚会", g1s: "在有隔断的桌位轻松用餐。", g2: "公司聚餐", g2s: "调整隔板，最多可容纳30人。", g3: "商务宴请・见面", g3s: "不必在意周围，可以安心交谈的座位。",
+      gbook: "预约聚餐", gtel: "电话咨询 06-4708-4880", gnote: "不提供包场。套餐内容与价格请参考预约页面。",
+      c1: "店内并排的桌位，可按人数拼桌。", c2: "隔板围起的半包间。", c3: "这块灯箱招牌就是入口标志。",
+      rh: "顾客评价", rscore: "Google 地图评分", rcount: "（442条评论）",
+      rsrc: '节选自本店的 Google 地图评论，由日文翻译（2026年11月29日确认，发布时间为确认时的显示）。全部评论请在<a class="js-map" href="#">Google 地图</a>查看。',
+      ih: "到店须知", i1: "小菜费（お通し）", i1d: "每人330日元（含税）", i2: "支付方式", i2d: "信用卡・PayPay",
+      i3: "座位", i3d: "35席・全席半包间（最多30人聚餐，不提供包场）", i4: "店内", i4d: "位于地下1层。吸烟、无障碍设施及携带儿童等条件，请咨询店铺。",
+      i5: "预约・取消", i5d: "请确认预约页面的规定。如会迟到，请来电告知。",
+      ah: "从堺筋本町站<br>步行5分钟。", a1: "地址", a1d: "大阪府大阪市中央区备后町2-4-14 Picasso大厦备后町 地下1层" + JA_ADDR,
+      a2: "交通", a2d: "堺筋本町站17号或12号出口步行约5分钟", a3: "营业时间", a3d: "17:00–24:00（餐点最后点单 23:00）", a4: "电话",
+      al: "位于 Picasso 大厦备后町的地下1层。请寻找写着「ホルモン焼肉 忍鬨」的灯箱招牌。",
+      amap: "用 Google 地图查看路线", abook: "在线预约", aoff: "店铺官方网站",
+      foot: "WAGYU YAKINIKU NING 堺筋本町店。内容依据2026年11月店铺官方信息。营业时间、价格与菜单可能变动。",
+      d1: "电话", d2: "地图", d3: "在线预约"
+    }
+  };
+  const ALT = {
+    en: {hero: "Thick-cut negi tongue on a gold board", wagyu: "Marbled wagyu cuts", interior: "Rows of tables inside the restaurant", booth: "A semi-private table surrounded by partitions", entrance: "The lit sign and entrance of the restaurant"},
+    ko: {hero: "금색 판 위의 두툼한 파 우설", wagyu: "마블링이 들어간 와규", interior: "테이블석이 늘어선 매장 내부", booth: "칸막이로 둘러싸인 반개인실 테이블", entrance: "매장 입구의 조명 간판"},
+    "zh-Hant": {hero: "金色木板上的厚切蔥包牛舌", wagyu: "油花細緻的和牛", interior: "店內並排的桌位", booth: "隔板圍起的半包廂桌位", entrance: "店門口的燈箱招牌"},
+    "zh-Hans": {hero: "金色木板上的厚切葱包牛舌", wagyu: "雪花细腻的和牛", interior: "店内并排的桌位", booth: "隔板围起的半包间桌位", entrance: "店门口的灯箱招牌"}
+  };
+  const REVIEWS = [
+    {q: "名物の厚切りネギ包みタンが絶品でした。", who: "道産子胃袋", n: 4, u: "d",
+     t: {en: "The famous thick-cut negi tongue was outstanding.", ko: "명물인 두툼한 파 우설이 일품이었습니다.", "zh-Hant": "招牌的厚切蔥包牛舌非常美味。", "zh-Hans": "招牌的厚切葱包牛舌非常美味。"}},
+    {q: "半個室でゆっくり食事を楽しめるのも嬉しいポイント。", who: "Yu M", n: 4, u: "m",
+     t: {en: "Being able to take our time in a semi-private booth was a real plus.", ko: "반개인실에서 여유롭게 식사를 즐길 수 있는 것도 좋은 점.", "zh-Hant": "能在半包廂裡悠閒用餐，也是讓人開心的地方。", "zh-Hans": "能在半包间里悠闲用餐，也是让人开心的地方。"}},
+    {q: "全席半個室の落ち着いた空間で、デートや会食にもぴったりです。", who: "m s", n: 6, u: "m",
+     t: {en: "A calm space with all semi-private seating — perfect for dates and business dinners.", ko: "전석 반개인실의 차분한 공간이라 데이트나 회식에도 딱입니다.", "zh-Hant": "全席半包廂的沉穩空間，很適合約會或聚餐。", "zh-Hans": "全席半包间的沉稳空间，很适合约会或聚餐。"}},
+    {q: "美味しい焼肉と落ち着く場所を探しているのなら、ここをオススメします！", who: "クラ", n: 6, u: "m",
+     t: {en: "If you are looking for great yakiniku and a relaxing place, I recommend this one!", ko: "맛있는 야키니쿠와 편안한 곳을 찾는다면 이곳을 추천합니다!", "zh-Hant": "如果想找美味的燒肉和能放鬆的地方，推薦這裡！", "zh-Hans": "如果想找美味的烧肉和能放松的地方，推荐这里！"}},
+    {q: "ネギタンは、かなり分厚いので長く焼く事をお勧めします。", who: "あゆちゃん", n: 3, u: "m",
+     t: {en: "The negi tongue is really thick, so I recommend grilling it a little longer.", ko: "파 우설은 꽤 두꺼우니 오래 굽는 것을 추천합니다.", "zh-Hant": "蔥包牛舌很厚，建議烤久一點。", "zh-Hans": "葱包牛舌很厚，建议烤久一点。"}},
+    {q: "仕事帰りの食事からデートまで幅広く使える一軒です。", who: "フードアナリストあい", n: 2, u: "m",
+     t: {en: "A place that works for anything from an after-work dinner to a date.", ko: "퇴근 후 식사부터 데이트까지 폭넓게 이용할 수 있는 곳입니다.", "zh-Hant": "從下班後用餐到約會都很適合的一家店。", "zh-Hans": "从下班后用餐到约会都很适合的一家店。"}}
+  ];
+  const AGO = {
+    ja: (n, u) => n + (u === "d" ? "日前" : "か月前"),
+    en: (n, u) => n + (u === "d" ? " days ago" : " months ago"),
+    ko: (n, u) => n + (u === "d" ? "일 전" : "개월 전"),
+    "zh-Hant": (n, u) => n + (u === "d" ? "天前" : "個月前"),
+    "zh-Hans": (n, u) => n + (u === "d" ? "天前" : "个月前")
+  };
+  const revBox = document.getElementById("revs");
+  function renderReviews(lang) {
+    revBox.textContent = "";
+    REVIEWS.forEach(r => {
+      const f = document.createElement("figure"); f.className = "rev";
+      const q = document.createElement("q"); q.textContent = r.q; q.lang = "ja"; f.append(q);
+      if (lang !== "ja") { const t = document.createElement("p"); t.className = "tr"; t.textContent = r.t[lang]; f.append(t); }
+      const c = document.createElement("figcaption"); c.textContent = r.who + " · " + AGO[lang](r.n, r.u); f.append(c);
+      revBox.append(f);
+    });
+  }
+  const nodes = [...document.querySelectorAll("[data-t]")];
+  const jaText = new Map(nodes.map(n => [n, n.innerHTML]));
+  const altNodes = [...document.querySelectorAll("[data-alt]")];
+  const jaAlt = new Map(altNodes.map(n => [n, n.alt]));
+  const sel = document.getElementById("lang");
+  const setMaps = () => document.querySelectorAll(".js-map").forEach(a => { a.href = MAP; a.target = "_blank"; a.rel = "noopener"; });
+  function apply(lang) {
+    if (!BOOK[lang]) lang = "ja";
+    const dict = D[lang] || {};
+    document.documentElement.lang = lang;
+    nodes.forEach(n => { n.innerHTML = dict[n.dataset.t] || jaText.get(n); });
+    altNodes.forEach(n => { n.alt = lang === "ja" ? jaAlt.get(n) : ALT[lang][n.dataset.alt]; });
+    document.querySelectorAll(".js-book").forEach(a => { a.href = BOOK[lang]; });
+    renderReviews(lang);
+    sel.value = lang;
+    document.title = TITLE[lang];
+    setMaps();
+    document.querySelectorAll('a[href^="https://"]').forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
+    try { localStorage.setItem("ning-lang", lang); } catch (e) {}
+  }
+  const fromHash = () => Object.keys(HASH).find(k => "#" + HASH[k] === location.hash);
+  let start = "ja";
+  try { start = localStorage.getItem("ning-lang") || "ja"; } catch (e) {}
+  let fromQuery = null;
+  try { const v = new URLSearchParams(location.search).get("lang"); fromQuery = Object.keys(HASH).find(k => HASH[k] === v) || null; } catch (e) {}
+  start = fromHash() || fromQuery || start;
+  sel.addEventListener("change", () => apply(sel.value));
+  window.addEventListener("hashchange", () => { const l = fromHash(); if (l) apply(l); });
+  apply(start);
+}
+</script>
+</body>
+</html>
